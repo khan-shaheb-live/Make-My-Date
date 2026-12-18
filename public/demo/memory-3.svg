@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4F87"/>
+      <stop offset="100%" stop-color="#B69CFF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#FFF0F5" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFF0F5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="650" fill="url(#g)"/>
+  <circle cx="450" cy="273" r="247" fill="url(#glow)"/>
+  <path d="M0 468 Q 270 403 540 481 T 900 442.00000000000006 L 900 650 L 0 650 Z" fill="#FFF0F5" fill-opacity="0.18"/>
+  <path d="M0 533 Q 360 494 675 546 T 900 520 L 900 650 L 0 650 Z" fill="#FFF0F5" fill-opacity="0.28"/>
+  <circle cx="450" cy="260" r="71.5" fill="#FFF0F5" fill-opacity="0.85"/>
+  <text x="50%" y="578.5" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#FFF0F5" letter-spacing="2">Rose Garden Afternoon</text>
+  <text x="50%" y="611" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#FFF0F5" fill-opacity="0.8" letter-spacing="4">CHAPTER III</text>
+</svg>

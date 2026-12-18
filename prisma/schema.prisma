@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Profile {
+  id         String   @id @db.Uuid
+  fullName   String?  @map("full_name")
+  email      String?
+  avatarUrl  String?  @map("avatar_url")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("profiles")
+}
+
+model Experience {
+  id              String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId          String            @map("user_id") @db.Uuid
+  title           String
+  ownerName       String            @map("owner_name")
+  partnerName     String            @map("partner_name")
+  introduction    String?
+  galleryTheme    String            @default("romantic-rose") @map("gallery_theme")
+  photoLimit      Int               @default(5) @map("photo_limit")
+  proposalHeading String            @default("Every moment with you is my favorite memory.") @map("proposal_heading")
+  proposalMessage String            @default("From our very first laugh to every quiet evening together, you have turned my ordinary days into a timeless exhibition of love.") @map("proposal_message")
+  proposalQuestion String           @default("Will you be mine forever?") @map("proposal_question")
+  finalMessage    String            @default("I cannot wait to create a lifetime of new memories with you.") @map("final_message")
+  backgroundType  String            @default("romantic-gradient") @map("background_type")
+  backgroundValue String?           @map("background_value")
+  animationStyle  String            @default("floating-hearts") @map("animation_style")
+  slug            String            @unique
+  status          String            @default("draft")
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  publishedAt     DateTime?         @map("published_at") @db.Timestamptz(6)
+  photos          ExperiencePhoto[]
+
+  @@index([userId])
+  @@index([slug])
+  @@index([status])
+  @@map("experiences")
+}
+
+model ExperiencePhoto {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  experienceId String     @map("experience_id") @db.Uuid
+  imageUrl     String     @map("image_url")
+  displayOrder Int        @default(0) @map("display_order")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+
+  @@index([experienceId, displayOrder])
+  @@map("experience_photos")
+}
